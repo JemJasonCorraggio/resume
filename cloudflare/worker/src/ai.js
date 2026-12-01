@@ -19,7 +19,7 @@ export async function runThroughAIGateway(ai, model, input, gatewayId, operation
       },
     },
     extraHeaders: {
-      "cf-aig-collect-log-payload": "false",
+      "cf-aig-collect-log-payload": "true",
     },
   };
 
