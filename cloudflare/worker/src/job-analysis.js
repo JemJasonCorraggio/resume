@@ -2,7 +2,7 @@ import { JSON_MODEL, runThroughAIGateway } from "./ai.js";
 import { MAX_REQUIREMENTS_PER_JOB } from "./config.js";
 
 const EXTRACTION_INSTRUCTIONS = `Extract only actual requirements stated in the job 
-posting. Do not general company background as requirements, but do include 
+posting. Do not include general company background as requirements, but do include 
 qualifications the employer asks for. Preserve explicit must-haves as high importance 
 and preferred qualifications as low importance; use medium when importance is not 
 explicit. Do not invent requirements or infer them from industry conventions. Keep 
