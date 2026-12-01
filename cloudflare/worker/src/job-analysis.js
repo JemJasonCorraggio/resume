@@ -13,7 +13,9 @@ Return one JSON object with exactly this field:
       "keywords": ["string"]
     }
   ]
-}`;
+}
+  
+The requirements array should never be empty.`;
 
 const JOB_ANALYSIS_SCHEMA = {
   type: "object",
