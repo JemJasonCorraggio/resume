@@ -126,7 +126,7 @@ function validateAgainstSchema(value, schema, path = "$") {
   }
 
   if (schema.type === "array") {
-    if (!Array.isArray(value) || value.length > schema.maxItems) invalidSchema(path);
+    if (!Array.isArray(value) || value.length > 25) invalidSchema(path);
     value.forEach((item, index) => {
       validateAgainstSchema(item, schema.items, `${path}[${index}]`);
     });
