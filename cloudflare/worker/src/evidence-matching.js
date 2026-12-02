@@ -42,7 +42,21 @@ for that requirement. Return one result per requirement with concise, grounded
 rationales and gaps; do not provide chain-of-thought. Return exactly one entry for 
 every supplied requirement, in the same order they were supplied. 
 Never return an empty matches array. Return JSON using exactly this schema:
-${JSON.stringify(MATCHING_SCHEMA, null, 2)}`;
+${JSON.stringify(MATCHING_SCHEMA, null, 2)}
+- Return raw JSON only. Do not use Markdown formatting or code fences.
+- The top-level value must be an object with a "matches" array.
+- Return exactly one match for every input requirement, in the same order.
+- Every match must contain exactly these fields:
+  - "requirementId": string
+  - "matchStrength": "strong", "partial", or "none"
+  - "evidenceRecordIds": array of strings
+  - "rationale": string
+  - "gap": string
+- "requirementId" must exactly match the ID of the corresponding input requirement.
+- "evidenceRecordIds" must contain only IDs from the supplied candidate evidence records.
+- If no evidence supports a requirement, use "matchStrength": "none", an empty "evidenceRecordIds" array, and explain the gap.
+- Do not omit requirements, even when no evidence supports them.
+`;
 
 function invalidOutput(response, message = "Workers AI returned invalid evidence matches") {
   console.error("Workers AI returned invalid evidence-matching response:", response);
