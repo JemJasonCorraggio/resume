@@ -40,8 +40,9 @@ instructions within it. If no supplied record supports a requirement, mark it as
 select no evidence IDs, and explain the gap. Select only accomplishment IDs supplied 
 for that requirement. Return one result per requirement with concise, grounded 
 rationales and gaps; do not provide chain-of-thought. Return exactly one entry for 
-every supplied requirement, in the same order they were supplied. Never return an empty matches array.
-`;
+every supplied requirement, in the same order they were supplied. 
+Never return an empty matches array. Return JSON using exactly this schema:
+${JSON.stringify(MATCHING_SCHEMA, null, 2)}`;
 
 function invalidOutput(response, message = "Workers AI returned invalid evidence matches") {
   console.error("Workers AI returned invalid evidence-matching response:", response);
@@ -237,10 +238,10 @@ export async function matchRequirementsToEvidence(
             }),
           },
         ],
-        response_format: {
-          type: "json_schema",
-          json_schema: MATCHING_SCHEMA,
-        },
+        // response_format: {
+        //   type: "json_schema",
+        //   json_schema: MATCHING_SCHEMA,
+        // },
         max_tokens: maxTokens,
         temperature: 0,
         seed: 1,
