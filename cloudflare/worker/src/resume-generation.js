@@ -236,15 +236,32 @@ export function validateEvidenceReferences(job, inventory) {
 }
 
 function parseAIResponse(result) {
-  if (!result || typeof result !== "object") throw new AIOutputInvalidError("Workers AI returned no result");
-  let parsed;
+  if (!result || typeof result !== "object") {
+    throw new AIOutputInvalidError("Workers AI returned no result");
+  }
+
+  let content;
   if (typeof result.response === "string") {
-    try { parsed = JSON.parse(result.response); } catch { throw new AIOutputInvalidError("Workers AI returned malformed JSON"); }
+    content = result.response;
   } else if (result.response && typeof result.response === "object") {
-    parsed = result.response;
+    return result.response;
   } else {
     throw new AIOutputInvalidError("Workers AI returned an invalid response");
   }
+
+  // Remove an optional Markdown code fence surrounding the JSON.
+  content = content.trim().replace(
+    /^```(?:json)?\s*([\s\S]*?)\s*```$/i,
+    "$1",
+  ).trim();
+
+  let parsed;
+  try {
+    parsed = JSON.parse(content);
+  } catch {
+    throw new AIOutputInvalidError("Workers AI returned malformed JSON");
+  }
+
   return parsed;
 }
 
