@@ -280,8 +280,14 @@ export async function matchRequirementsToEvidence(
 
   let parsed;
   if (typeof result.response === "string") {
+    let content;
+    content = result.response;
+    content = content.trim().replace(
+      /^```(?:json)?\s*([\s\S]*?)\s*```$/i,
+      "$1",
+    ).trim();
     try {
-      parsed = JSON.parse(result.response);
+      parsed = JSON.parse(content);
     } catch {
       invalidOutput(result.response, "Workers AI returned malformed evidence-match JSON");
     }
