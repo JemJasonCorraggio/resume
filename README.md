@@ -274,7 +274,7 @@ In the Cloudflare dashboard, open **AI → AI Gateway**, select the configured g
 
 The Worker logs a sanitized operation name and Gateway log ID for each invocation. Use that ID to locate the corresponding Gateway entry. Operations are identified as `smoke-test`, `job-analysis`, or `evidence-matching`.
 
-Gateway logs can provide request status, model/provider information, token usage, cost, duration, and available provider error details. The Worker does not log prompts or model responses, and requests use Cloudflare's `cf-aig-collect-log-payload: false` header to avoid storing request/response payloads.
+Gateway logs can provide request status, model/provider information, token usage, cost, duration, and available provider error details.
 
 A Gateway entry can help establish whether a provider request was accepted and expose available error metadata. It may not identify the underlying cause of a Workers AI parsing error.
 
